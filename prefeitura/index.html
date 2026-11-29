@@ -369,8 +369,9 @@ footer p b{color:var(--fg);font-weight:600}
 </div></header>
 
 <div class="hero">
-  <img class="bgfall" src="img/fundo_azul_poster.jpg" data-anim="img/fundo_azul.webp" alt="" aria-hidden="true">
-  <video src="img/fundo_azul.mp4" poster="img/fundo_azul_poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <img class="bgfall" id="hfb" src="img/fundo_azul_wide_poster.jpg" data-anim="img/fundo_azul_wide.webp" alt="" aria-hidden="true">
+  <video id="hv" src="img/fundo_azul_wide.mp4" poster="img/fundo_azul_wide_poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <script>if(matchMedia('(max-aspect-ratio: 1/1)').matches){const v=document.getElementById('hv'),f=document.getElementById('hfb');v.poster='img/fundo_azul_poster.jpg';v.src='img/fundo_azul.mp4';f.src='img/fundo_azul_poster.jpg';f.dataset.anim='img/fundo_azul.webp'}</script>
   <p class="cred">Telas gerenciadas pela ADmídia</p>
   <div class="wrap">
     <p class="lead rv">A Prefeitura já tem as telas em cerca de 70 unidades. <b>Elas só estão desligadas.</b></p>
