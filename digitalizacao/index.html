@@ -42,9 +42,9 @@ header nav a:hover{color:var(--ink);background:var(--soft)}
 header .btn{padding:10px 18px;min-height:42px;font-size:14px}
 @media(max-width:900px){header nav{display:none}header .btn{margin-left:auto}}
 /* hero: gradiente + cartão branco */
-.hero{background:linear-gradient(115deg,#0092FF 0%,#5DB8FF 38%,#d6ebff 62%,#5DB8FF 82%,#0078e0 100%);padding-block:56px 0;overflow:hidden}
+.hero{background:linear-gradient(160deg,#0078e0 0%,#0092FF 45%,#3aa8ff 100%);padding-block:56px 0;overflow:hidden}
 .card{background:#fff;border-radius:36px;padding:clamp(34px,6vw,76px) clamp(22px,6vw,80px) 0;text-align:center;max-width:1080px;margin:0 auto;box-shadow:0 40px 80px -50px rgba(0,14,41,.5)}
-.card h1{font-size:clamp(40px,6vw,78px);letter-spacing:-.05em}
+.card h1{font-size:clamp(38px,5.3vw,68px);letter-spacing:-.05em}
 @media(max-width:700px){.bk{display:none}}
 .card h1 b{color:var(--blue);font-weight:600}
 .card .sub{margin:20px auto 0;font-size:clamp(17px,1.9vw,20px)}
@@ -173,12 +173,38 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px
 footer img{height:24px}
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35)}
 .fab svg{width:30px;height:30px;color:#fff}
+
+/* refinamento */
+h1,h2,h3{letter-spacing:-.03em}
+.card h1{letter-spacing:-.04em}
+.vt{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;padding-bottom:56px}
+.vt figure{margin:0;min-width:0}
+.vt img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;filter:saturate(.92) contrast(1.05);box-shadow:0 30px 60px -40px rgba(0,14,41,.6)}
+.vt figcaption{color:#fff;font-size:13px;font-weight:500;margin-top:10px;opacity:.92}
+@media(max-width:720px){.vt{grid-template-columns:1fr 1fr}.vt figure:nth-child(3){display:none}.vt img{aspect-ratio:3/4}}
+.ec{border:1px solid var(--line);border-radius:24px;padding:26px 24px 28px;background:#fff}
+.ec .eh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px}
+.ec .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
+.ec .ic svg{width:24px;height:24px}
+.ec .k{margin:0;color:#9aa5b8}
+.gl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:72px 0 18px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+.gl-h h3{color:#fff;font-size:24px}.gl-h span{color:#a9bcd4;font-size:14px}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.gl{grid-template-columns:1fr 1fr}}
+.gl figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#0a1633}
+.gl img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.05)}
+.gl figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,14,41,.85))}
+.gl figcaption{position:absolute;left:18px;bottom:16px;right:18px;z-index:1;color:#fff;font-weight:600;font-size:15px;line-height:1.3}
+.gl figcaption span{display:block;font-weight:500;font-size:12.5px;color:#c9d6e8;margin-top:2px}
+@media(max-width:520px){.gl figcaption{left:12px;bottom:10px;font-size:13px}.gl figcaption span{font-size:11.5px}}
+.sg img{filter:saturate(.92) contrast(1.05)}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></g></symbol><symbol id="i-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol><symbol id="i-tool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></g></symbol><symbol id="i-sys" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10M7 8h4M7 12h7M15 8h2"/></g></symbol><symbol id="i-sup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0116 0"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a4 4 0 01-4 3H13"/></g></symbol>
 </svg>
 
 <header><div class="w">
@@ -205,15 +231,10 @@ footer img{height:24px}
   </div>
  </div>
 </div>
-<div class="mq" aria-label="Painéis de LED instalados pela ADmídia"><div class="tr" id="mq">
- <figure><img src="../capa.jpg" alt="Painel de LED de rua" style="object-position:45% 50%"><figcaption>Painel de rua</figcaption></figure>
- <figure><img src="../led/img/primus-noite.jpg" alt="Painel de LED da Primus Pneus à noite" style="object-position:50% 30%"><figcaption>Primus Pneus</figcaption></figure>
- <figure><img src="../led/img/magnifico.jpg" alt="Painéis de LED no Magnífico"><figcaption>Magnífico</figcaption></figure>
- <figure><img src="../led/img/usifarma.jpg" alt="Painel de LED na fachada da Usifarma" style="object-position:55% 50%"><figcaption>Usifarma</figcaption></figure>
- <figure><img src="../led/img/academia-led.jpg" alt="Painel de LED em academia"><figcaption>Academia</figcaption></figure>
- <figure><img src="../led/img/jhowbatata.jpg" alt="Painel de LED no Jhow Batata"><figcaption>Jhow Batata</figcaption></figure>
- <figure><img src="../led/img/usimais-fachada3.jpg" alt="Tela de ofertas na Usimais" style="object-position:45% 50%"><figcaption>Usimais</figcaption></figure>
- <figure><img src="../led/img/totem-instalacao.jpg" alt="Instalação de totem de LED"><figcaption>Instalação de totem</figcaption></figure>
+<div class="w"><div class="vt">
+ <figure><img src="../capa.jpg" alt="Painel de LED de rua instalado pela ADmídia" style="object-position:45% 50%"><figcaption>Painel de rua</figcaption></figure>
+ <figure><img src="../led/img/magnifico.jpg" alt="Painéis de LED no Magnífico" style="object-position:50% 35%"><figcaption>Painel interno · Magnífico</figcaption></figure>
+ <figure><img src="../led/img/primus-noite.jpg" alt="Painel de LED vertical da Primus Pneus à noite" style="object-position:50% 25%"><figcaption>Painel vertical · Primus Pneus</figcaption></figure>
 </div></div>
 </section>
 
@@ -226,11 +247,11 @@ footer img{height:24px}
   <a class="btn p" href="#" onclick="zap('Comercial 1','projeto');return false">Pedir projeto</a>
  </div>
  <div class="est">
-  <div class="ec"><div class="ph"><img src="../led/img/jhow-3telas.jpg" alt="Simulação de projeto com telas" style="object-position:35% 50%"><span class="tag">Simulação de projeto</span></div><span class="k">01</span><h3>Projeto</h3><p>Visita técnica, medida certa e simulação antes de instalar. Você vê como vai ficar e recebe o valor fechado.</p></div>
-  <div class="ec"><div class="ph"><img src="../led/img/gabinete-led3.jpg" alt="Gabinete de painel de LED"></div><span class="k">02</span><h3>Equipamento</h3><p>Painel de LED, TVs, totens e controladora escolhidos para o uso real: dentro da loja, na fachada ou na rua.</p></div>
-  <div class="ec"><div class="ph"><img src="../led/img/totem-instalacao.jpg" alt="Equipe instalando estrutura de LED" style="object-position:50% 40%"></div><span class="k">03</span><h3>Mão de obra</h3><p>Estrutura metálica, elétrica, munk quando precisa e instalação com acabamento. Equipe própria.</p></div>
-  <div class="ec"><div class="ph"><img src="../prefeitura/img/gestao.jpg" alt="Gerenciamento das telas a distância" style="object-position:100% 50%"></div><span class="k">04</span><h3>Gerenciamento</h3><p>Sistema para trocar o conteúdo pelo celular e artes feitas por nós. Você manda no WhatsApp e a gente coloca no ar.</p></div>
-  <div class="ec"><div class="ph"><img src="../led/img/agroneves.jpg" alt="Técnico da ADmídia fazendo manutenção" style="object-position:60% 50%"></div><span class="k">05</span><h3>Suporte 24h</h3><p>Painel monitorado e alguém para chamar a qualquer hora. Travou ou apagou? A gente resolve.</p></div>
+  <div class="ec"><div class="eh"><div class="ic"><svg><use href="#i-proj"/></svg></div><span class="k">01</span></div><h3>Projeto</h3><p>Visita técnica, medida certa e simulação antes de instalar. Você vê como vai ficar e recebe o valor fechado.</p></div>
+  <div class="ec"><div class="eh"><div class="ic"><svg><use href="#i-tv"/></svg></div><span class="k">02</span></div><h3>Equipamento</h3><p>Painel de LED, TVs, totens e controladora escolhidos para o uso real: dentro da loja, na fachada ou na rua.</p></div>
+  <div class="ec"><div class="eh"><div class="ic"><svg><use href="#i-tool"/></svg></div><span class="k">03</span></div><h3>Mão de obra</h3><p>Estrutura metálica, elétrica, munk quando precisa e instalação com acabamento. Equipe própria.</p></div>
+  <div class="ec"><div class="eh"><div class="ic"><svg><use href="#i-sys"/></svg></div><span class="k">04</span></div><h3>Gerenciamento</h3><p>Sistema para trocar o conteúdo pelo celular e artes feitas por nós. Você manda no WhatsApp e a gente coloca no ar.</p></div>
+  <div class="ec"><div class="eh"><div class="ic"><svg><use href="#i-sup"/></svg></div><span class="k">05</span></div><h3>Suporte 24h</h3><p>Painel monitorado e alguém para chamar a qualquer hora. Travou ou apagou? A gente resolve.</p></div>
  </div>
 </div></section>
 
@@ -265,6 +286,15 @@ footer img{height:24px}
    <li>Sistema das 4 telas</li><li>Troca de arte e promoções</li><li>Notícias e clima automáticos</li><li>Telas monitoradas</li><li>Suporte e manutenção</li></ul></div>
  </div>
  <p class="key">A mensalidade não é "o preço do sistema". É o projeto inteiro funcionando todo mês, com alguém responsável.</p>
+ <div class="gl-h"><h3>Outros projetos entregues</h3><span>Tubarão e região</span></div>
+ <div class="gl">
+  <figure><img src="../led/img/jhowbatata.jpg" alt="Painel de LED no Jhow Batata" style="object-position:50% 30%"><figcaption>Jhow Batata<span>Painel de LED interno</span></figcaption></figure>
+  <figure><img src="../led/img/academia-led.jpg" alt="Painel de LED em academia" style="object-position:50% 40%"><figcaption>Academia<span>Painel de LED interno</span></figcaption></figure>
+  <figure><img src="../led/img/usifarma.jpg" alt="Painel na fachada da Usifarma" style="object-position:55% 45%"><figcaption>Usifarma<span>Painel de fachada</span></figcaption></figure>
+  <figure><img src="../led/img/lubrafer.jpg" alt="Tela na loja Lubrafer" style="object-position:50% 25%"><figcaption>Lubrafer<span>Tela no ponto de venda</span></figcaption></figure>
+  <figure><img src="../led/img/usimais-fachada3.jpg" alt="Tela de ofertas na Usimais" style="object-position:45% 50%"><figcaption>Usimais<span>Ofertas na entrada</span></figcaption></figure>
+  <figure><img src="../led/img/totem-instalacao.jpg" alt="Equipe instalando estrutura de painel" style="object-position:50% 40%"><figcaption>Instalação<span>Estrutura e mão de obra próprias</span></figcaption></figure>
+ </div>
 </div></section>
 
 <div class="panel p2">
@@ -298,12 +328,12 @@ footer img{height:24px}
   <p class="sub">Toque no seu segmento e fale direto com a gente.</p></div>
  </div>
  <div class="segs">
-  <a class="sg" href="#" onclick="zapSeg('fachada com painel de LED');return false"><div class="ph"><img src="../capa.jpg" alt="Painel de LED na fachada" style="object-position:50% 35%"></div><h3>Fachadas e LED de rua</h3><p>Sua marca vista de longe, dia e noite.</p><span class="more">Falar sobre isso →</span></a>
-  <a class="sg" href="#" onclick="zapSeg('postos');return false"><div class="ph"><img src="../fotos/25.jpg" alt="Posto de combustível"></div><h3>Postos</h3><p>Pista, conveniência e preços na tela.</p><span class="more">Falar sobre isso →</span></a>
-  <a class="sg" href="#" onclick="zapSeg('supermercados');return false"><div class="ph"><img src="../led/img/usimais-fachada3.jpg" alt="Tela de ofertas" style="object-position:50% 40%"></div><h3>Supermercados e farmácias</h3><p>Ofertas que mudam sem imprimir nada.</p><span class="more">Falar sobre isso →</span></a>
-  <a class="sg" href="#" onclick="zapSeg('hoteis e predios');return false"><div class="ph"><img src="../prefeitura/img/prime.jpg" alt="Prédio comercial"></div><h3>Hotéis e prédios</h3><p>Recepção, elevador e comunicação com hóspedes.</p><span class="more">Falar sobre isso →</span></a>
-  <a class="sg" href="#" onclick="zapSeg('gastronomia');return false"><div class="ph"><img src="../led/img/magnifico.jpg" alt="Cardápio digital" style="object-position:50% 40%"></div><h3>Gastronomia</h3><p>Cardápio digital e combos em destaque.</p><span class="more">Falar sobre isso →</span></a>
-  <a class="sg" href="#" onclick="zapSeg('lojas');return false"><div class="ph"><img src="../led/img/lubrafer.jpg" alt="Loja com tela" style="object-position:50% 25%"></div><h3>Lojas e varejo</h3><p>Produto em destaque no ponto de venda.</p><span class="more">Falar sobre isso →</span></a>
+  <a class="sg" href="#" onclick="zapSeg('fachada com painel de LED');return false"><div class="ph"><img src="../capa.jpg" alt="Painel de LED na fachada" style="object-position:50% 35%"></div><h3>Fachadas e LED de rua</h3><p>Sua marca vista de longe, dia e noite.</p></a>
+  <a class="sg" href="#" onclick="zapSeg('postos');return false"><div class="ph"><img src="../fotos/25.jpg" alt="Posto de combustível"></div><h3>Postos</h3><p>Pista, conveniência e preços na tela.</p></a>
+  <a class="sg" href="#" onclick="zapSeg('supermercados');return false"><div class="ph"><img src="../led/img/usimais-fachada3.jpg" alt="Tela de ofertas" style="object-position:50% 40%"></div><h3>Supermercados e farmácias</h3><p>Ofertas que mudam sem imprimir nada.</p></a>
+  <a class="sg" href="#" onclick="zapSeg('hoteis e predios');return false"><div class="ph"><img src="../prefeitura/img/prime.jpg" alt="Prédio comercial"></div><h3>Hotéis e prédios</h3><p>Recepção, elevador e comunicação com hóspedes.</p></a>
+  <a class="sg" href="#" onclick="zapSeg('gastronomia');return false"><div class="ph"><img src="../led/img/magnifico.jpg" alt="Cardápio digital" style="object-position:50% 40%"></div><h3>Gastronomia</h3><p>Cardápio digital e combos em destaque.</p></a>
+  <a class="sg" href="#" onclick="zapSeg('lojas');return false"><div class="ph"><img src="../led/img/lubrafer.jpg" alt="Loja com tela" style="object-position:50% 25%"></div><h3>Lojas e varejo</h3><p>Produto em destaque no ponto de venda.</p></a>
  </div>
 </div></section>
 
@@ -362,8 +392,7 @@ const ZAP={'Comercial 1':'48991079940','Comercial 2':'48999292439'};
 const MSG={projeto:'Olá! Vim pelo site e quero um projeto de painel de LED / digitalização para o meu negócio.',rede:'Olá! Quero saber se meu ponto pode entrar na rede de anunciantes da ADmídia.'};
 function zap(k,m){window.open('https://wa.me/55'+ZAP[k]+'?text='+encodeURIComponent(MSG[m]||MSG.projeto),'_blank')}
 function zapSeg(s){window.open('https://wa.me/55'+ZAP['Comercial 1']+'?text='+encodeURIComponent('Olá! Vim pelo site e quero um projeto para '+s+'.'),'_blank')}
-// duplica a faixa para o loop sem emenda
-const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;mq.querySelectorAll('figure').forEach((f,i)=>{if(i>=8)f.setAttribute('aria-hidden','true')});
+
 </script>
 </body>
 </html>
