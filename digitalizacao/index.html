@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ADmídia · Digitalização completa</title>
+<meta name="description" content="Projeto, estrutura, instalação, telas e LED, sistema e suporte. Um responsável por tudo.">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#000E29;--blue:#0092FF;--blue2:#5DB8FF;--ink:#0b1630;--mut:#5b6478;--bg:#fbfcfe;--card:#fff;--soft:#eef5ff;--line:#e4e9f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance;font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4.2vw,44px)}
+h3{font-size:18px;letter-spacing:-.015em}
+p{margin:0 0 12px}
+.lbl{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:12px;display:block}
+.sub{color:var(--mut);font-size:17px;max-width:60ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px Montserrat,Arial,sans-serif;text-decoration:none;border-radius:99px;padding:15px 26px;min-height:50px;cursor:pointer;border:0}
+.btn.p{background:var(--navy);color:#fff}
+.btn.p:hover{background:#0a2050}
+.btn.o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.b{background:var(--blue);color:#fff}
+.btn svg{width:18px;height:18px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;height:66px;gap:24px}
+header img{height:30px}
+header nav{display:flex;gap:4px;margin-left:auto}
+header nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--mut);padding:8px 12px;border-radius:99px}
+header nav a:hover{color:var(--ink);background:var(--soft)}
+header .btn{padding:10px 18px;min-height:42px;font-size:14px}
+@media(max-width:900px){header nav{display:none}header .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,rgba(0,146,255,.16),transparent 70%);pointer-events:none}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:64px 72px;position:relative}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:32px;padding-block:40px 56px}}
+.hero h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.045em}
+.hero h1 b{color:var(--blue);font-weight:700}
+.hero .sub{font-size:clamp(17px,1.9vw,19px)}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.seals{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:14px;color:var(--mut);font-weight:500}
+.seals span{display:flex;align-items:center;gap:7px}
+.seals svg{width:17px;height:17px;color:var(--blue)}
+.hs{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--navy);box-shadow:0 30px 60px -30px rgba(0,14,41,.45);max-width:480px;justify-self:end;width:100%}
+@media(max-width:900px){.hs{justify-self:stretch;max-width:none;aspect-ratio:4/4.4}}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 6s ease;transform:scale(1.04)}
+.hs img.on{opacity:1;transform:scale(1)}
+.hs .cap{position:absolute;left:14px;bottom:14px;background:rgba(0,14,41,.72);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:500;padding:8px 14px;border-radius:99px}
+/* numbers */
+.nums{background:var(--navy);color:#fff}
+.nums .w{display:grid;grid-template-columns:repeat(4,1fr);padding-block:30px}
+.nums .w>div{padding:6px 22px;border-left:1px solid rgba(255,255,255,.14)}
+.nums .w>div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.nums span{font-size:14px;color:#a9bcd4}
+@media(max-width:800px){.nums .w{grid-template-columns:1fr 1fr;gap:18px 0}.nums .w>div:nth-child(3){border-left:0;padding-left:0}}
+section{padding-block:88px}
+@media(max-width:700px){section{padding-block:64px}}
+.head{max-width:720px;margin-bottom:40px}
+/* incluso */
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.inc{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.inc{grid-template-columns:1fr}}
+.it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.it .ic{width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--blue);display:grid;place-items:center;margin-bottom:16px}
+.it .ic svg{width:24px;height:24px}
+.it p{color:var(--mut);font-size:15px;margin:8px 0 0}
+.it .n{font-size:12px;font-weight:600;color:var(--blue);float:right}
+/* steps */
+.steps{display:grid;gap:14px}
+.st{display:grid;grid-template-columns:90px 1fr 320px;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 18px 28px}
+.st .k{font-size:44px;font-weight:700;color:var(--blue);letter-spacing:-.04em}
+.st p{color:var(--mut);margin:6px 0 0;font-size:15.5px}
+.st .ph{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--soft)}
+.st .ph img{width:100%;height:100%;object-fit:cover}
+.st .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:99px;padding:3px 10px;margin-top:10px}
+@media(max-width:860px){.st{grid-template-columns:1fr;gap:10px;padding:18px}.st .k{font-size:30px}.st .ph{order:-1}}
+/* exemplo posto */
+.ex{background:var(--navy);color:#fff;border-radius:30px;overflow:hidden}
+.ex .w2{display:block}
+.ex .txt{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+@media(max-width:900px){.ex .txt{grid-template-columns:1fr;gap:10px}}
+.ex .scene{background:linear-gradient(180deg,#0d2a5c,#071a3d);padding:44px 30px 0;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.ex .scene .roof{position:absolute;left:0;right:0;top:0;height:46px;background:repeating-linear-gradient(90deg,#0a1f45 0 60px,#0c2550 60px 120px);border-bottom:4px solid var(--blue)}
+.tvs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,22px);margin:56px auto 0;max-width:640px;width:100%}
+.tv{aspect-ratio:9/16;background:#000;border-radius:8px;padding:4px;box-shadow:0 0 0 3px #1a1f2b,0 20px 40px -10px rgba(0,0,0,.6);position:relative}
+.tv div{width:100%;height:100%;border-radius:4px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 8px;font-weight:700;line-height:1.1;font-size:clamp(10px,1.9vw,18px);overflow:hidden;position:relative}
+.tv small{display:block;font-weight:500;font-size:.7em;opacity:.85;margin-top:4px}
+.tv .t1{background:linear-gradient(160deg,#ffb000,#ff6a00)}
+.tv .t2{background:linear-gradient(160deg,#0092ff,#003c8f)}
+.tv .t3{background:linear-gradient(160deg,#1fbf75,#0a6b40)}
+.tv .t4{background:linear-gradient(160deg,#25324f,#0a1124)}
+.tv .t4 .deg{font-size:2.6em;font-weight:700;letter-spacing:-.04em}
+.tv .em{position:absolute;top:12px;left:8px;font-size:2em}
+.counter{height:70px;background:#0a1328;margin:0 -30px;margin-top:28px;border-top:3px solid #16264a}
+.ex .scene .note{position:absolute;right:16px;top:58px;font-size:12px;color:#a9bcd4}
+.ex .txt{padding:44px 40px}
+@media(max-width:600px){.ex .txt{padding:32px 22px}.ex .scene{padding:44px 16px 0}.counter{margin:28px -16px 0}}
+.ex h2{color:#fff}
+.ex .txt>p{color:#a9bcd4;margin-top:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+@media(max-width:520px){.cols{grid-template-columns:1fr}}
+.col{background:rgba(255,255,255,.06);border-radius:18px;padding:20px}
+.col .h{font-size:13px;font-weight:600;color:var(--blue2);margin-bottom:10px}
+.col .big{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{font-size:14.5px;color:#d7e1ef;padding:5px 0 5px 22px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:2px;background:var(--blue)}
+.ex .key{margin-top:18px;font-size:15px;color:#fff;border-left:3px solid var(--blue);padding-left:14px}
+/* segmentos */
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.segs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.segs{grid-template-columns:1fr}}
+.sg{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.3;background:var(--navy);text-decoration:none;color:#fff;display:block}
+.sg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sg:hover img{transform:scale(1.04)}
+.sg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,14,41,.88))}
+.sg div{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.sg h3{font-size:20px}
+.sg p{font-size:14px;color:#d7e1ef;margin:4px 0 0}
+/* logos */
+.logos{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,72px);flex-wrap:wrap;padding-block:8px}
+.logos img{height:64px;width:auto;object-fit:contain}
+.logos img.wide{height:46px}
+.names{text-align:center;color:var(--mut);font-size:14.5px;margin-top:22px}
+.names b{color:var(--ink);font-weight:600}
+/* comparativo */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.cmp{grid-template-columns:1fr}}
+.cbx{border-radius:24px;padding:28px}
+.cbx.a{background:#fff;border:1px solid var(--line)}
+.cbx.b{background:var(--navy);color:#fff}
+.cbx .h{font-size:13px;font-weight:600;margin-bottom:6px;color:var(--mut)}
+.cbx.b .h{color:var(--blue2)}
+.cbx h3{font-size:24px;margin-bottom:18px}
+.row{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.cbx.b .row{border-color:rgba(255,255,255,.1)}
+.row b{min-width:132px;font-weight:600}
+.cbx.a .row span{color:var(--mut)}
+.cbx.b .row span{color:#d7e1ef}
+.cbx .tot{margin-top:14px;font-size:17px;font-weight:700}
+.cbx.a .tot{color:#c0392b}.cbx.b .tot{color:var(--blue2)}
+/* renda */
+.renda{background:linear-gradient(120deg,#0092FF,#0060d0);color:#fff;border-radius:30px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+@media(max-width:800px){.renda{grid-template-columns:1fr}}
+.renda h2{color:#fff}
+.renda p{color:#e6f2ff;font-size:16.5px;margin-top:12px}
+.renda img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 22px;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 22px 20px;color:var(--mut);margin:0}
+/* contato */
+.ct{background:var(--navy);color:#fff;text-align:center}
+.ct h2{color:#fff;font-size:clamp(32px,5vw,54px)}
+.ct p{color:#a9bcd4;font-size:18px;margin:14px auto 30px;max-width:54ch}
+.ct .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ct .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+footer{background:var(--navy);color:#71819c;font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:24px}
+footer img{height:24px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35)}
+.fab svg{width:30px;height:30px;color:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></symbol>
+ <symbol id="i-proj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></g></symbol>
+ <symbol id="i-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+ <symbol id="i-tool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></g></symbol>
+ <symbol id="i-sys" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10M7 8h4M7 12h7M15 8h2"/></g></symbol>
+ <symbol id="i-art" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></g></symbol>
+ <symbol id="i-sup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0116 0"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a4 4 0 01-4 3H13"/></g></symbol>
+</svg>
+
+<header><div class="w">
+ <a href="../"><img src="../logo_dark.png" alt="ADmídia"></a>
+ <nav><a href="#incluso">O que inclui</a><a href="#como">Como funciona</a><a href="#exemplo">Exemplo</a><a href="#segmentos">Segmentos</a><a href="#faq">Dúvidas</a></nav>
+ <a class="btn p" href="#" onclick="zap('Comercial 1','projeto');return false">Pedir projeto</a>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0"><div class="w">
+ <div>
+  <span class="lbl">Digitalização completa</span>
+  <h1>Do projeto à tela <b>funcionando</b>. E a gente cuida depois.</h1>
+  <p class="sub">Projeto, estrutura, instalação, telas ou painel de LED, sistema, conteúdo e suporte. Tudo com um responsável só.</p>
+  <div class="ctas">
+   <a class="btn p" href="#" onclick="zap('Comercial 1','projeto');return false"><svg><use href="#i-zap"/></svg>Quero digitalizar meu negócio</a>
+   <a class="btn o" href="#exemplo">Ver um exemplo</a>
+  </div>
+  <div class="seals">
+   <span><svg><use href="#i-ok"/></svg>Projeto sob medida</span>
+   <span><svg><use href="#i-ok"/></svg>Instalação própria</span>
+   <span><svg><use href="#i-ok"/></svg>Suporte no WhatsApp</span>
+  </div>
+ </div>
+ <div class="hs" id="hs">
+  <img class="on" src="../led/img/magnifico.jpg" alt="Telas do cardápio digital no Magnífico" data-cap="Magnífico · cardápio digital">
+  <img src="../led/img/laco.jpg" alt="Telas na loja Laço" data-cap="Laço · telas na loja" style="object-position:50% 30%">
+  <span class="cap" id="hcap">Magnífico · cardápio digital</span>
+ </div>
+</div></section>
+
+<div class="nums"><div class="w">
+ <div><b>4 anos</b><span>instalando LED e telas</span></div>
+ <div><b>40 pontos</b><span>de mídia em Tubarão</span></div>
+ <div><b>LED, TV e totem</b><span>do pequeno ao grande</span></div>
+ <div><b>1 contato</b><span>para tudo, no WhatsApp</span></div>
+</div></div>
+
+<section id="incluso"><div class="w">
+ <div class="head">
+  <span class="lbl">O que está incluso</span>
+  <h2>Você não compra uma tela. Compra o projeto inteiro pronto.</h2>
+  <p class="sub">Cada parte que normalmente fica com um fornecedor diferente, aqui fica com a gente.</p>
+ </div>
+ <div class="inc">
+  <div class="it"><span class="n">01</span><div class="ic"><svg><use href="#i-proj"/></svg></div><h3>Projeto</h3><p>Visita técnica, onde cada tela fica, tamanho certo e simulação antes de instalar.</p></div>
+  <div class="it"><span class="n">02</span><div class="ic"><svg><use href="#i-tv"/></svg></div><h3>Equipamento</h3><p>Painel de LED, TVs, totens e mini PC. Ou usamos as TVs que você já tem.</p></div>
+  <div class="it"><span class="n">03</span><div class="ic"><svg><use href="#i-tool"/></svg></div><h3>Estrutura e instalação</h3><p>Suporte, moldura, parte elétrica e acabamento, feitos pelo nosso time.</p></div>
+  <div class="it"><span class="n">04</span><div class="ic"><svg><use href="#i-sys"/></svg></div><h3>Sistema</h3><p>Todas as telas controladas de um lugar só, pelo celular ou pelo computador.</p></div>
+  <div class="it"><span class="n">05</span><div class="ic"><svg><use href="#i-art"/></svg></div><h3>Conteúdo</h3><p>Artes, promoções, avisos e notícias. Você manda no WhatsApp e a gente coloca no ar.</p></div>
+  <div class="it"><span class="n">06</span><div class="ic"><svg><use href="#i-sup"/></svg></div><h3>Suporte e manutenção</h3><p>Monitoramos as telas e resolvemos quando algo para. Você não fica na mão.</p></div>
+ </div>
+</div></section>
+
+<section id="como" style="background:#f3f7fd"><div class="w">
+ <div class="head">
+  <span class="lbl">Como funciona</span>
+  <h2>Cinco etapas, e você só aprova</h2>
+ </div>
+ <div class="steps">
+  <div class="st"><div class="k">01</div><div><h3>Visita técnica</h3><p>Vamos até o seu negócio, medimos os espaços, vemos por onde o cliente passa e entendemos o que você quer comunicar.</p></div><div class="ph"><img src="../fotos/24.jpg" alt="Posto de combustível"></div></div>
+  <div class="st"><div class="k">02</div><div><h3>Projeto e simulação</h3><p>Você vê como vai ficar antes de gastar: posição, tamanho e arte nas telas. Recebe também o valor fechado.</p><span class="tag">Imagem de simulação de projeto</span></div><div class="ph"><img src="../led/img/jhow-3telas.jpg" alt="Simulação de projeto com 3 telas"></div></div>
+  <div class="st"><div class="k">03</div><div><h3>Estrutura e instalação</h3><p>Nosso time monta a estrutura, passa a parte elétrica, instala e entrega tudo com acabamento.</p></div><div class="ph"><img src="../led/img/totem-instalacao.jpg" alt="Instalação de totem de LED" style="object-position:50% 35%"></div></div>
+  <div class="st"><div class="k">04</div><div><h3>Sistema e conteúdo no ar</h3><p>Configuramos o sistema, colocamos as primeiras artes e te mostramos como trocar pelo celular.</p></div><div class="ph"><img src="../led/img/lubrafer.jpg" alt="Tela com conteúdo na Lubrafer" style="object-position:50% 20%"></div></div>
+  <div class="st"><div class="k">05</div><div><h3>Suporte todo mês</h3><p>Conteúdo atualizado, telas monitoradas e alguém para chamar no WhatsApp. É isso que a mensalidade cobre.</p></div><div class="ph"><img src="../prefeitura/img/gestao.jpg" alt="Gestão das telas a distância"></div></div>
+ </div>
+</div></section>
+
+<section id="exemplo"><div class="w">
+ <div class="ex"><div class="w2">
+  <div class="scene" aria-label="Ilustração de um posto com 4 telas verticais">
+   <div class="roof"></div><span class="note">Artes ilustrativas</span>
+   <div class="tvs">
+    <div class="tv"><div class="t1"><span class="em">☕</span>Café + pão de queijo<small>na conveniência</small></div></div>
+    <div class="tv"><div class="t2"><span class="em">🛞</span>Calibragem grátis<small>peça ao frentista</small></div></div>
+    <div class="tv"><div class="t3"><span class="em">🧽</span>Lavação completa<small>agende pelo WhatsApp</small></div></div>
+    <div class="tv"><div class="t4"><span class="deg">27°</span>Tubarão hoje<small>sol entre nuvens</small></div></div>
+   </div>
+   <div class="counter"></div>
+  </div>
+  <div class="txt">
+   <div><span class="lbl" style="color:var(--blue2)">Exemplo de projeto</span>
+   <h2>Posto com 4 telas verticais</h2>
+   <p style="color:#a9bcd4;margin-top:12px">O cliente paga duas coisas, e sabe exatamente o que cada uma cobre.</p>
+   <p class="key">A mensalidade não é "o preço do sistema". É o projeto inteiro funcionando todo mês, com alguém responsável.</p></div>
+   <div class="cols" style="margin-top:0">
+    <div class="col"><div class="h">Projeto · valor fechado</div><div class="big">Paga uma vez</div><ul>
+     <li>Visita e projeto</li><li>4 telas verticais</li><li>Estrutura e suportes</li><li>Elétrica e instalação</li><li>Mini PCs configurados</li></ul></div>
+    <div class="col"><div class="h">Gestão · mensalidade</div><div class="big">Mantém tudo rodando</div><ul>
+     <li>Sistema das 4 telas</li><li>Troca de arte e promoções</li><li>Notícias e clima automáticos</li><li>Telas monitoradas</li><li>Suporte e manutenção</li></ul></div>
+   </div>
+  </div>
+ </div></div>
+</div></section>
+
+<section id="segmentos" style="padding-top:0"><div class="w">
+ <div class="head">
+  <span class="lbl">Para quem</span>
+  <h2>Feito para o seu tipo de negócio</h2>
+  <p class="sub">Toque no seu segmento e fale direto com a gente.</p>
+ </div>
+ <div class="segs">
+  <a class="sg" href="#" onclick="zapSeg('postos');return false"><img src="../fotos/25.jpg" alt="Posto de combustível"><div><h3>Postos</h3><p>Pista, conveniência e preços na tela.</p></div></a>
+  <a class="sg" href="#" onclick="zapSeg('supermercados');return false"><img src="../led/img/usimais-fachada3.jpg" alt="Tela de ofertas" style="object-position:50% 40%"><div><h3>Supermercados e farmácias</h3><p>Ofertas que mudam sem imprimir nada.</p></div></a>
+  <a class="sg" href="#" onclick="zapSeg('hoteis e predios');return false"><img src="../prefeitura/img/prime.jpg" alt="Prédio comercial"><div><h3>Hotéis e prédios</h3><p>Recepção, elevador e comunicação com hóspedes.</p></div></a>
+  <a class="sg" href="#" onclick="zapSeg('gastronomia');return false"><img src="../led/img/magnifico.jpg" alt="Cardápio digital" style="object-position:50% 40%"><div><h3>Gastronomia</h3><p>Cardápio digital e combos em destaque.</p></div></a>
+  <a class="sg" href="#" onclick="zapSeg('lojas');return false"><img src="../led/img/lubrafer.jpg" alt="Loja com tela" style="object-position:50% 25%"><div><h3>Lojas e varejo</h3><p>Produto em destaque no ponto de venda.</p></div></a>
+  <a class="sg" href="#" onclick="zapSeg('fachada com painel de LED');return false"><img src="../capa.jpg" alt="Painel de LED na fachada" style="object-position:50% 35%"><div><h3>Fachadas e LED</h3><p>Sua marca vista de longe, dia e noite.</p></div></a>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="head" style="text-align:center;margin-inline:auto"><span class="lbl">Já estamos em</span></div>
+ <div class="logos">
+  <img src="../prefeitura/img/lg_ibis.png" alt="ibis Hotels">
+  <img class="wide" src="../prefeitura/img/lg_michells.png" alt="Posto Michells">
+  <img src="../prefeitura/img/lg_premier.png" alt="Rede de Postos Premier">
+ </div>
+ <p class="names">E em projetos para <b>Usimais</b>, <b>Primus Pneus</b>, <b>Magnífico</b>, <b>Lubrafer</b>, <b>Agroneves</b> e <b>BG Men</b>.</p>
+</div></section>
+
+<section style="background:#f3f7fd"><div class="w">
+ <div class="head">
+  <span class="lbl">Por que um responsável só</span>
+  <h2>Comprar por partes sai mais caro do que parece</h2>
+ </div>
+ <div class="cmp">
+  <div class="cbx a"><div class="h">Fazendo por partes</div><h3>Quatro fornecedores</h3>
+   <div class="row"><b>TV ou LED</b><span>Loja de eletrônicos</span></div>
+   <div class="row"><b>Instalação</b><span>Um instalador avulso</span></div>
+   <div class="row"><b>Sistema</b><span>Um app que alguém configura</span></div>
+   <div class="row"><b>Conteúdo</b><span>Você, no tempo que sobrar</span></div>
+   <div class="row"><b>Quando trava</b><span>Cada um diz que é com o outro</span></div>
+   <div class="tot">Tela bonita no 1º mês, parada no 6º.</div></div>
+  <div class="cbx b"><div class="h">Com a ADmídia</div><h3>Um WhatsApp</h3>
+   <div class="row"><b>TV ou LED</b><span>Escolhido no projeto</span></div>
+   <div class="row"><b>Instalação</b><span>Nosso time, com acabamento</span></div>
+   <div class="row"><b>Sistema</b><span>Pronto e configurado</span></div>
+   <div class="row"><b>Conteúdo</b><span>Atualizado por nós todo mês</span></div>
+   <div class="row"><b>Quando trava</b><span>Você chama e a gente resolve</span></div>
+   <div class="tot">Funcionando no 1º mês e no 12º.</div></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="renda">
+  <div>
+   <span class="lbl" style="color:#cfe7ff">Em Tubarão e região</span>
+   <h2>Sua tela também pode gerar receita</h2>
+   <p>A ADmídia tem uma rede local de anunciantes. Dependendo do local e do fluxo de pessoas, a sua tela pode entrar na rede e passar anúncios de outras marcas, ajudando a pagar o projeto.</p>
+   <a class="btn o" style="margin-top:12px" href="#" onclick="zap('Comercial 1','rede');return false">Quero saber se meu ponto se encaixa</a>
+  </div>
+  <img src="../fotos/44b.jpg" alt="Painel de LED da rede ADmídia">
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="w">
+ <div class="head"><span class="lbl">Dúvidas</span><h2>Perguntas que todo cliente faz</h2></div>
+ <div class="faq">
+  <details open><summary>Quanto custa?</summary><p>Depende do projeto: quantas telas, tamanho, estrutura e local. Depois da visita técnica você recebe um valor fechado para o projeto e o valor da mensalidade de gestão, sem surpresa.</p></details>
+  <details><summary>Preciso comprar TVs novas?</summary><p>Nem sempre. Se as suas TVs estiverem boas, usamos elas com o nosso aparelho. Se precisar, indicamos o equipamento certo no projeto.</p></details>
+  <details><summary>O que a mensalidade cobre?</summary><p>Sistema, troca de conteúdo, notícias e clima automáticos, monitoramento das telas, manutenção e suporte no WhatsApp. É o projeto funcionando todo mês.</p></details>
+  <details><summary>Posso trocar o conteúdo eu mesmo?</summary><p>Pode. Pelo celular, em todas as telas de uma vez. Se preferir, manda no WhatsApp e a gente faz.</p></details>
+  <details><summary>E se uma tela parar?</summary><p>Você chama no WhatsApp e o nosso time resolve. Você não precisa descobrir de quem é a culpa: o responsável é a gente.</p></details>
+  <details><summary>Vocês fazem painel de LED grande?</summary><p>Sim. Fazemos de telas internas e totens até painéis de LED de fachada e de rua, com estrutura.</p></details>
+ </div>
+</div></section>
+
+<section class="ct" id="contato"><div class="w">
+ <h2>Vamos digitalizar o seu negócio?</h2>
+ <p>Conta pra gente onde você quer as telas. A gente agenda a visita e monta o projeto.</p>
+ <div class="ctas">
+  <a class="btn b" href="#" onclick="zap('Comercial 1','projeto');return false"><svg><use href="#i-zap"/></svg>Falar com Davi</a>
+  <a class="btn o" href="#" onclick="zap('Comercial 2','projeto');return false"><svg><use href="#i-zap"/></svg>Falar com Matheus</a>
+ </div>
+ <p style="font-size:14px;margin-top:22px">(48) 99107-9940 · (48) 99929-2439</p>
+</div></section>
+</main>
+
+<footer><div class="w"><img src="../logo.png" alt="ADmídia"><span>ADmídia · Tubarão, SC · <a href="../" style="color:#a9bcd4">Pontos de mídia</a> · <a href="../led/" style="color:#a9bcd4">Painéis de LED</a></span></div></footer>
+
+<a class="fab" href="#" onclick="zap('Comercial 1','projeto');return false" aria-label="Falar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
+
+<script>
+const ZAP={'Comercial 1':'48991079940','Comercial 2':'48999292439'};
+const MSG={projeto:'Olá! Vim pelo site e quero um projeto de digitalização completa para o meu negócio.',rede:'Olá! Quero saber se meu ponto pode entrar na rede de anunciantes da ADmídia.'};
+function zap(k,m){window.open('https://wa.me/55'+ZAP[k]+'?text='+encodeURIComponent(MSG[m]||MSG.projeto),'_blank')}
+function zapSeg(s){window.open('https://wa.me/55'+ZAP['Comercial 1']+'?text='+encodeURIComponent('Olá! Vim pelo site e quero um projeto de digitalização para '+s+'.'),'_blank')}
+const H=[...document.querySelectorAll('#hs img')],cap=document.getElementById('hcap');let hi=0;
+setInterval(()=>{H[hi].classList.remove('on');hi=(hi+1)%H.length;H[hi].classList.add('on');cap.textContent=H[hi].dataset.cap},4500);
+</script>
+</body>
+</html>
