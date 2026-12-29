@@ -117,6 +117,20 @@ section{padding-block:88px}
 .col li{font-size:14.5px;color:#d7e1ef;padding:5px 0 5px 22px;position:relative}
 .col li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:2px;background:var(--blue)}
 .ex .key{margin-top:18px;font-size:15px;color:#fff;border-left:3px solid var(--blue);padding-left:14px}
+.vid{position:relative;aspect-ratio:16/9;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .cap{position:absolute;left:16px;bottom:16px;background:rgba(0,14,41,.72);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:500;padding:8px 14px;border-radius:99px}
+.why4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.why4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why4{grid-template-columns:1fr}}
+.why4>div{border-top:2px solid var(--navy);padding-top:18px}
+.why4 b{font-size:13px;color:var(--blue);font-weight:600}
+.why4 h3{margin:8px 0 6px}
+.why4 p{color:var(--mut);font-size:15px;margin:0}
+.turn{margin-top:48px;background:var(--soft);border-radius:24px;padding:clamp(24px,4vw,40px)}
+.turn p{font-size:clamp(18px,2.2vw,22px);font-weight:500;max-width:52ch;margin:0;letter-spacing:-.01em}
+.turn p b{font-weight:700}
+.turn .t2{font-size:clamp(26px,3.6vw,38px);font-weight:700;color:var(--blue);margin-top:10px;letter-spacing:-.035em}
 /* segmentos */
 .segs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.segs{grid-template-columns:1fr 1fr}}
@@ -192,7 +206,7 @@ footer img{height:24px}
 
 <header><div class="w">
  <a href="../"><img src="../logo_dark.png" alt="ADmídia"></a>
- <nav><a href="#incluso">O que inclui</a><a href="#como">Como funciona</a><a href="#exemplo">Exemplo</a><a href="#segmentos">Segmentos</a><a href="#faq">Dúvidas</a></nav>
+ <nav><a href="#porque">Por que divulgar</a><a href="#incluso">O que inclui</a><a href="#como">Como funciona</a><a href="#exemplo">Exemplo</a><a href="#segmentos">Segmentos</a></nav>
  <a class="btn p" href="#" onclick="zap('Comercial 1','projeto');return false">Pedir projeto</a>
 </div></header>
 
@@ -226,6 +240,21 @@ footer img{height:24px}
  <div><b>1 contato</b><span>para tudo, no WhatsApp</span></div>
 </div></div>
 
+<section id="porque"><div class="w">
+ <div class="head">
+  <span class="lbl">Por que divulgar no seu espaço</span>
+  <h2>O cliente decide ali, na frente da tela.</h2>
+  <p class="sub">Quem já entrou no seu negócio é o cliente mais fácil de convencer. A pergunta é se você está falando com ele.</p>
+ </div>
+ <div class="why4">
+  <div><b>01</b><h3>A decisão acontece no local</h3><p>O combo, o produto do balcão, o serviço extra. Muita coisa é decidida na hora, por quem já está dentro.</p></div>
+  <div><b>02</b><h3>Movimento chama o olho</h3><p>Imagem que muda prende mais o olhar do que cartaz parado e parede vazia.</p></div>
+  <div><b>03</b><h3>Troca na hora, sem gráfica</h3><p>Promoção do dia, preço novo e aviso urgente no ar em minutos, sem imprimir nada.</p></div>
+  <div><b>04</b><h3>Marca que aparece é lembrada</h3><p>Grandes marcas não são descobertas. São lembradas. Quem não aparece, o cliente esquece.</p></div>
+ </div>
+ <div class="turn"><p>Mas divulgação só funciona com a tela <b>ligada, bonita e atualizada</b> todo dia. Tela parada passa a imagem de negócio largado.</p><p class="t2">Por isso importa quem entrega.</p></div>
+</div></section>
+
 <section id="incluso"><div class="w">
  <div class="head">
   <span class="lbl">O que está incluso</span>
@@ -242,6 +271,24 @@ footer img{height:24px}
  </div>
 </div></section>
 
+<section id="exemplo"><div class="w">
+ <div class="ex"><div class="w2">
+  <div class="vid"><video src="img/conveniencia.mp4" poster="img/conveniencia.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo das 4 telas verticais do Premier Coffee"></video><span class="cap">Projeto entregue · Premier Coffee</span></div>
+  <div class="txt">
+   <div><span class="lbl" style="color:var(--blue2)">Projeto entregue</span>
+   <h2>Conveniência com 4 telas verticais</h2>
+   <p style="color:#a9bcd4;margin-top:12px">O cliente paga duas coisas, e sabe exatamente o que cada uma cobre.</p>
+   <p class="key">A mensalidade não é "o preço do sistema". É o projeto inteiro funcionando todo mês, com alguém responsável.</p></div>
+   <div class="cols" style="margin-top:0">
+    <div class="col"><div class="h">Projeto · valor fechado</div><div class="big">Paga uma vez</div><ul>
+     <li>Visita e projeto</li><li>4 telas verticais</li><li>Estrutura metálica sob medida</li><li>Elétrica e instalação</li><li>Mini PCs configurados</li></ul></div>
+    <div class="col"><div class="h">Gestão · mensalidade</div><div class="big">Mantém tudo rodando</div><ul>
+     <li>Sistema das 4 telas</li><li>Troca de arte e promoções</li><li>Notícias e clima automáticos</li><li>Telas monitoradas</li><li>Suporte e manutenção</li></ul></div>
+   </div>
+  </div>
+ </div></div>
+</div></section>
+
 <section id="como" style="background:#f3f7fd"><div class="w">
  <div class="head">
   <span class="lbl">Como funciona</span>
@@ -256,34 +303,30 @@ footer img{height:24px}
  </div>
 </div></section>
 
-<section id="exemplo"><div class="w">
- <div class="ex"><div class="w2">
-  <div class="scene" aria-label="Ilustração de um posto com 4 telas verticais">
-   <div class="roof"></div><span class="note">Artes ilustrativas</span>
-   <div class="tvs">
-    <div class="tv"><div class="t1"><span class="em">☕</span>Café + pão de queijo<small>na conveniência</small></div></div>
-    <div class="tv"><div class="t2"><span class="em">🛞</span>Calibragem grátis<small>peça ao frentista</small></div></div>
-    <div class="tv"><div class="t3"><span class="em">🧽</span>Lavação completa<small>agende pelo WhatsApp</small></div></div>
-    <div class="tv"><div class="t4"><span class="deg">27°</span>Tubarão hoje<small>sol entre nuvens</small></div></div>
-   </div>
-   <div class="counter"></div>
-  </div>
-  <div class="txt">
-   <div><span class="lbl" style="color:var(--blue2)">Exemplo de projeto</span>
-   <h2>Posto com 4 telas verticais</h2>
-   <p style="color:#a9bcd4;margin-top:12px">O cliente paga duas coisas, e sabe exatamente o que cada uma cobre.</p>
-   <p class="key">A mensalidade não é "o preço do sistema". É o projeto inteiro funcionando todo mês, com alguém responsável.</p></div>
-   <div class="cols" style="margin-top:0">
-    <div class="col"><div class="h">Projeto · valor fechado</div><div class="big">Paga uma vez</div><ul>
-     <li>Visita e projeto</li><li>4 telas verticais</li><li>Estrutura e suportes</li><li>Elétrica e instalação</li><li>Mini PCs configurados</li></ul></div>
-    <div class="col"><div class="h">Gestão · mensalidade</div><div class="big">Mantém tudo rodando</div><ul>
-     <li>Sistema das 4 telas</li><li>Troca de arte e promoções</li><li>Notícias e clima automáticos</li><li>Telas monitoradas</li><li>Suporte e manutenção</li></ul></div>
-   </div>
-  </div>
- </div></div>
+<section id="comparar"><div class="w">
+ <div class="head">
+  <span class="lbl">Por que um responsável só</span>
+  <h2>Comprar por partes sai mais caro do que parece</h2>
+ </div>
+ <div class="cmp">
+  <div class="cbx a"><div class="h">Fazendo por partes</div><h3>Quatro fornecedores</h3>
+   <div class="row"><b>TV ou LED</b><span>Loja de eletrônicos</span></div>
+   <div class="row"><b>Instalação</b><span>Um instalador avulso</span></div>
+   <div class="row"><b>Sistema</b><span>Um app que alguém configura</span></div>
+   <div class="row"><b>Conteúdo</b><span>Você, no tempo que sobrar</span></div>
+   <div class="row"><b>Quando trava</b><span>Cada um diz que é com o outro</span></div>
+   <div class="tot">Tela bonita no 1º mês, parada no 6º.</div></div>
+  <div class="cbx b"><div class="h">Com a ADmídia</div><h3>Um WhatsApp</h3>
+   <div class="row"><b>TV ou LED</b><span>Escolhido no projeto</span></div>
+   <div class="row"><b>Instalação</b><span>Nosso time, com acabamento</span></div>
+   <div class="row"><b>Sistema</b><span>Pronto e configurado</span></div>
+   <div class="row"><b>Conteúdo</b><span>Atualizado por nós todo mês</span></div>
+   <div class="row"><b>Quando trava</b><span>Você chama e a gente resolve</span></div>
+   <div class="tot">Funcionando no 1º mês e no 12º.</div></div>
+ </div>
 </div></section>
 
-<section id="segmentos" style="padding-top:0"><div class="w">
+<section id="segmentos"><div class="w">
  <div class="head">
   <span class="lbl">Para quem</span>
   <h2>Feito para o seu tipo de negócio</h2>
@@ -307,29 +350,6 @@ footer img{height:24px}
   <img src="../prefeitura/img/lg_premier.png" alt="Rede de Postos Premier">
  </div>
  <p class="names">E em projetos para <b>Usimais</b>, <b>Primus Pneus</b>, <b>Magnífico</b>, <b>Lubrafer</b>, <b>Agroneves</b> e <b>BG Men</b>.</p>
-</div></section>
-
-<section style="background:#f3f7fd"><div class="w">
- <div class="head">
-  <span class="lbl">Por que um responsável só</span>
-  <h2>Comprar por partes sai mais caro do que parece</h2>
- </div>
- <div class="cmp">
-  <div class="cbx a"><div class="h">Fazendo por partes</div><h3>Quatro fornecedores</h3>
-   <div class="row"><b>TV ou LED</b><span>Loja de eletrônicos</span></div>
-   <div class="row"><b>Instalação</b><span>Um instalador avulso</span></div>
-   <div class="row"><b>Sistema</b><span>Um app que alguém configura</span></div>
-   <div class="row"><b>Conteúdo</b><span>Você, no tempo que sobrar</span></div>
-   <div class="row"><b>Quando trava</b><span>Cada um diz que é com o outro</span></div>
-   <div class="tot">Tela bonita no 1º mês, parada no 6º.</div></div>
-  <div class="cbx b"><div class="h">Com a ADmídia</div><h3>Um WhatsApp</h3>
-   <div class="row"><b>TV ou LED</b><span>Escolhido no projeto</span></div>
-   <div class="row"><b>Instalação</b><span>Nosso time, com acabamento</span></div>
-   <div class="row"><b>Sistema</b><span>Pronto e configurado</span></div>
-   <div class="row"><b>Conteúdo</b><span>Atualizado por nós todo mês</span></div>
-   <div class="row"><b>Quando trava</b><span>Você chama e a gente resolve</span></div>
-   <div class="tot">Funcionando no 1º mês e no 12º.</div></div>
- </div>
 </div></section>
 
 <section><div class="w">
